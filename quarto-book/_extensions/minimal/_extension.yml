@@ -1,0 +1,27 @@
+title: Minimal Book
+version: 1.0.0
+quarto-required: ">=1.11.0"
+contributes:
+  formats:
+    typst:
+      papersize: a5
+      margin:
+        x: 16mm
+        top: 13mm
+        bottom: 16mm
+      toc: true
+      toc-depth: 2
+      syntax-highlighting: idiomatic
+      bibliographystyle: chicago-author-date
+      fig-cap-location: top
+      tbl-cap-location: top
+      lst-cap-location: top
+      font-paths: [_extensions/minimal/typst/fonts]
+      template: typst/template.typ
+      template-partials:
+        - typst/typst-template.typ
+        - typst/typst-show.typ
+        - typst/numbering.typ
+      filters:
+        - path: typst/book.lua
+          at: post-quarto

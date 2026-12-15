@@ -7,6 +7,7 @@ quarto-required: ">=1.11.0"
 book:
   llms-txt: true
   title: "Minimal Template"
+  author: "Kyle Butts"
   repo-url: https://github.com/kylebutts/latex-templates/
   repo-branch: main
   repo-subdir: quarto-book
@@ -45,6 +46,4 @@ format:
       body-width: 920px
       margin-width: 0px
       gutter-width: 32px
-  pdf:
-    documentclass: scrreprt
-    pdf-engine: tectonic
+  minimal-typst: default

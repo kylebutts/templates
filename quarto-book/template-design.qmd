@@ -1,6 +1,5 @@
 ---
-title: "Template Design"
-subtitle: "Figures, tables, and listings with and without captions"
+title: "Template Preview"
 execute:
   warning: false
   message: false
@@ -8,11 +7,16 @@ execute:
 
 ```{r}
 #| include: false
-if (knitr::is_html_output()) {
+is_typst <- knitr::pandoc_to("typst")
+if (knitr::is_html_output() || is_typst) {
   knitr::opts_chunk$set(
     dev = "ragg_png",
     dev.args = list(background = "transparent")
   )
+}
+if (is_typst) {
+  options(tinytable_print_output = "markdown")
+  knitr::opts_chunk$set(fig.width = 6, fig.height = 3.1)
 }
 ```
 
@@ -58,10 +62,21 @@ Or unnumbered:
 
 ### Video
 
+::: {.content-hidden when-format="typst"}
 {{< video https://www.youtube.com/embed/wo9vZccmqwc
     title='What is the CERN?'
 >}}
+:::
 
+::: {.content-visible when-format="typst"}
+::: {.book-video-print}
+What is the CERN?
+
+[![](images/cern-video.jpg){fig-alt="The CMS detector at CERN"}](https://www.youtube.com/watch?v=wo9vZccmqwc)
+
+<https://www.youtube.com/watch?v=wo9vZccmqwc>
+:::
+:::
 
 ### Math and callouts
 

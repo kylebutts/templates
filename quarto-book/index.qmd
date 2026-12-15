@@ -1,11 +1,14 @@
 ---
-title: "# Preface {.unnumbered}"
-toc: false
+format:
+  html:
+    toc: false
 ---
 
 # Preface {.unnumbered}
 
 This is a Quarto book.
+
+The examples combine prose and executable code, following the idea of literate programming [@knuth84].
 
 To learn more about Quarto books visit <https://quarto.org/docs/books>.
 
