@@ -1,0 +1,23 @@
+---
+title: "# Preface {.unnumbered}"
+toc: false
+---
+
+# Preface {.unnumbered}
+
+This is a Quarto book.
+
+To learn more about Quarto books visit <https://quarto.org/docs/books>.
+
+
+### Packages
+
+Here are the main packages used throughout.
+Try running these cells and install any packages that need to be.
+
+```{r}
+#| message: FALSE
+library(tidyverse)
+library(tinytable)
+library(kfbmisc) ## remotes::install_github("kylebutts/kfbmisc")
+```

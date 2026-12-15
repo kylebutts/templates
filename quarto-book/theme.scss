@@ -1,0 +1,1083 @@
+/*-- scss:defaults --*/
+$body-bg: #fff;
+$body-color: #172034;
+$primary: #51419f; // Purple from kfbmisc::kyle_colors
+$link-color: $primary;
+$font-family-sans-serif:
+	"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+$font-family-monospace: $font-family-sans-serif;
+$book-prose-font: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+$web-font-path: "https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,700;1,400&display=swap";
+$font-size-root: 17px;
+$line-height-base: 1.7;
+$headings-font-weight: 700;
+$border-radius: 0;
+$border-radius-sm: 0;
+$border-radius-lg: 0;
+$code-block-bg: #f8fafc; // Tailwind slate-50
+
+/*-- scss:rules --*/
+:root {
+	--mono-ink: #172034;
+	--mono-muted: #544f68;
+	--book-accent: #{$primary};
+	--mono-paper: #fff;
+	--book-nav-hover: #EEEFF7;
+	--mono-code: #{$code-block-bg};
+	--mono-code-header: color-mix(in srgb, var(--book-accent) 6%, var(--mono-code));
+	--mono-rule: #d3dce7;
+	--mono-frame: #8ea0b5;
+	--mono-highlight: color-mix(
+		in srgb,
+		var(--book-accent) 10%,
+		var(--mono-paper)
+	);
+	--book-panel-inset: clamp(0.8rem, 2vw, 1.35rem);
+	--book-panel-title-size: 0.9rem;
+	--book-panel-title-padding: 0.2em 0.5em;
+	--book-panel-title-line-height: #{$line-height-base};
+	--book-inset: clamp(1rem, 2.8vw, 3.5rem);
+	--book-sidebar-width: clamp(250px, 21vw, 310px);
+	--book-column-gap: clamp(1.25rem, 2.7vw, 2.75rem);
+}
+
+#quarto-sidebar {
+	background: transparent;
+	border: 0;
+	padding: 0;
+}
+
+#quarto-sidebar .sidebar-header {
+	margin-block: 0 0.65rem !important;
+	padding: 0 !important;
+}
+
+#quarto-sidebar .sidebar-logo-link:not(:has(img)) {
+	display: none;
+}
+
+#quarto-sidebar .sidebar-title {
+	display: grid;
+	font-size: 1.16rem;
+	line-height: 1.3;
+}
+
+#quarto-sidebar .sidebar-title > a {
+	color: var(--mono-ink);
+	font-weight: 700;
+	text-decoration: none;
+	overflow-wrap: anywhere;
+}
+
+#quarto-sidebar .sidebar-title > a:hover {
+	color: var(--book-accent);
+}
+
+#quarto-sidebar .sidebar-tools-main {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	margin: 0;
+	padding: 0.45rem 0.35rem 0;
+	border-top: 1px solid var(--mono-rule);
+}
+
+#quarto-sidebar .sidebar-tools-main:empty {
+	display: none;
+}
+
+#quarto-sidebar .sidebar-tools-main .quarto-navigation-tool {
+	display: inline-grid;
+	place-items: center;
+	inline-size: 1.75rem;
+	block-size: 2rem;
+	padding: 0 0.25rem !important;
+	color: var(--mono-muted);
+	font-size: 1rem;
+	line-height: 1;
+	text-decoration: none;
+}
+
+#quarto-sidebar .sidebar-tools-main .quarto-navigation-tool:has(.book-sidebar-file) {
+	inline-size: auto;
+	font-size: 0.85rem;
+	font-weight: 700;
+}
+
+#quarto-sidebar .sidebar-tools-main .quarto-navigation-tool:is(:hover, :focus-visible) {
+	color: var(--book-accent);
+	opacity: 1;
+}
+
+#quarto-sidebar .sidebar-tools-main .bi::before {
+	vertical-align: 0;
+}
+#quarto-sidebar .sidebar-search {
+	padding: 0.25rem 0.55rem 0.4rem;
+}
+#quarto-sidebar .sidebar-menu-container {
+	padding: 0.4rem 0.35rem 0.6rem;
+	border-top: 1px solid var(--mono-rule);
+}
+#quarto-sidebar .sidebar-menu-container > ul {
+	margin-bottom: 0;
+}
+#quarto-sidebar .sidebar-item {
+	margin: 0;
+}
+
+#quarto-sidebar .sidebar-item-container > .sidebar-link {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.45rem;
+	width: 100%;
+	padding: 0.42rem 0.35rem;
+	font-size: 0.83rem;
+	line-height: 1.4;
+	white-space: normal;
+	color: var(--mono-ink);
+}
+
+#quarto-sidebar .sidebar-item-section > .sidebar-item-container {
+	display: flex;
+	align-items: stretch;
+}
+
+#quarto-sidebar .sidebar-item-section > .sidebar-item-container > button {
+	align-items: baseline;
+	justify-content: flex-start;
+	padding: 0.42rem 0.35rem;
+	border: 0;
+	background: transparent;
+	color: var(--mono-ink);
+	font: inherit;
+	font-size: 0.83rem;
+	line-height: 1.4;
+	text-align: start;
+}
+
+#quarto-sidebar .sidebar-item-section button.sidebar-item-toggle > .bi-chevron-right {
+	display: none;
+}
+
+#quarto-sidebar .sidebar-item-section > .sidebar-item-container > button::before {
+	content: "[+]" / "";
+	color: var(--mono-muted);
+	font-weight: 700;
+}
+
+#quarto-sidebar .sidebar-item-section > .sidebar-item-container > button[aria-expanded="true"]::before {
+	content: "[-]" / "";
+}
+
+#quarto-sidebar .sidebar-item-section > .sidebar-section {
+	padding-inline-start: 1ch;
+}
+
+@media (scripting: none) {
+	#quarto-sidebar .sidebar-item-section > .sidebar-section.collapse {
+		display: block;
+	}
+	#quarto-sidebar .sidebar-item-section > .sidebar-item-container > button::before {
+		content: none;
+	}
+}
+
+#quarto-sidebar .menu-text:has(.chapter-number) {
+	display: grid;
+	grid-template-columns: 4ch minmax(0, 1fr);
+	column-gap: 0.6ch;
+}
+#quarto-sidebar .chapter-number {
+	color: var(--mono-muted);
+}
+#quarto-sidebar .sidebar-item-container > .sidebar-link.active,
+#quarto-sidebar .sidebar-item-container > .sidebar-link.active:hover {
+	color: $link-color;
+	font-weight: 700;
+}
+#quarto-sidebar .sidebar-link.active .chapter-number {
+	color: inherit;
+}
+
+#quarto-sidebar .sidebar-item-section > .sidebar-item-container > button:hover,
+#quarto-sidebar .sidebar-item-container > .sidebar-link:hover,
+#quarto-sidebar .sidebar-tools-main .quarto-navigation-tool:hover,
+#quarto-sidebar #TOC a:hover {
+	background: var(--book-nav-hover);
+}
+
+#quarto-sidebar .sidebar-item-container > .sidebar-link:not(.active):hover {
+	color: var(--mono-ink);
+}
+
+// The post-render script places Quarto's TOC inside the shared sidebar.
+#quarto-sidebar #TOC {
+	display: block;
+	margin: 0.1rem 0 0.45rem 0.35rem;
+	padding: 0.1rem 0.15rem 0.15rem 0.4rem;
+	position: static;
+	white-space: normal;
+}
+
+#quarto-sidebar #TOC > h2 {
+	display: none;
+}
+#quarto-sidebar #TOC ul {
+	padding: 0;
+	margin: 0;
+}
+#quarto-sidebar #TOC ul ul {
+	padding-left: 0.75rem;
+}
+@media (scripting: none) {
+	#quarto-sidebar #TOC ul.collapse {
+		display: block;
+	}
+}
+#quarto-sidebar #TOC a {
+	border: 0;
+	display: block;
+	padding: 0.24rem 0.25rem 0.24rem calc(4ch + 0.25rem);
+	color: var(--mono-muted);
+	font-size: 0.72rem;
+	line-height: 1.5;
+	position: relative;
+}
+#quarto-sidebar #TOC a::before {
+	content: "├──" / "";
+	position: absolute;
+	inset-inline-start: 0.25rem;
+	color: var(--mono-muted);
+}
+#quarto-sidebar #TOC li:last-child > a::before {
+	content: "└──" / "";
+}
+#quarto-sidebar #TOC a .header-section-number {
+	color: inherit;
+}
+#quarto-sidebar #TOC a:is(.active, :hover, :focus-visible) {
+	color: $link-color;
+	font-weight: 700;
+}
+#quarto-sidebar #TOC a:is(.active, :hover, :focus-visible)::before {
+	color: currentColor;
+}
+body.book-toc-relocated #quarto-margin-sidebar {
+	display: none;
+}
+
+#quarto-content > #quarto-document-content {
+	padding-top: 2rem;
+}
+
+#title-block-header {
+	border: 0;
+	border-bottom: 1px solid var(--mono-rule);
+	padding: 0.15rem 0 clamp(0.85rem, 2vw, 1.15rem);
+}
+main.content > #title-block-header {
+	margin-block-end: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+#title-block-header h1 {
+	font-size: clamp(1.55rem, 3vw, 2.55rem);
+	line-height: 1.15;
+	letter-spacing: -0.035em;
+	font-weight: 600;
+	text-wrap: balance;
+}
+#title-block-header h1 .chapter-number {
+	color: $link-color;
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+}
+#title-block-header .subtitle {
+	color: var(--mono-muted);
+	font-family: $book-prose-font;
+	font-size: 1.25rem;
+	line-height: 1.6;
+	margin: 0.55rem 0 0;
+	max-inline-size: 60ch;
+}
+#title-block-header .quarto-title-meta {
+	margin-top: 1.1rem;
+	color: var(--mono-muted);
+	font-size: 0.75rem;
+}
+main.content
+	#title-block-header
+	.quarto-title-meta:not(:has(.quarto-title-meta-heading)) {
+	display: none;
+}
+
+main.content {
+	min-width: 0;
+}
+main.content :is(p, ol, ul, blockquote, .csl-entry, .quarto-video, .book-video):not(:where(.cell *, figure *, table *)) {
+	font-family: $book-prose-font;
+	font-size: 1.06rem;
+	line-height: 1.6;
+	max-inline-size: 68ch;
+}
+main.content p {
+	margin-bottom: 1.15em;
+}
+main.content h2 {
+	border-bottom: 1px solid var(--mono-rule);
+	padding-block: clamp(0.6rem, 1.3vw, 1rem) 0.65rem;
+	margin-top: clamp(2rem, 4vw, 3.4rem);
+	font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+	line-height: 1.35;
+	letter-spacing: -0.025em;
+}
+main.content h3 {
+	font-size: 1.2rem;
+	line-height: 1.4;
+	letter-spacing: -0.015em;
+	margin-block-start: 2.2rem;
+}
+main.content h4 {
+	font-size: 1rem;
+	margin-block-start: 1.6rem;
+}
+main.content :is(h2, h3, h4) .header-section-number {
+	color: $link-color;
+}
+main.content a {
+	text-underline-offset: 0.2em;
+	overflow-wrap: anywhere;
+}
+
+main.content :is(.book-video, .quarto-video[data-book-video]:not(.book-video *)) {
+	margin-block: 1.65rem 0.6rem;
+	border: 1px solid var(--mono-frame);
+	background: var(--mono-code);
+}
+main.content .book-video > .quarto-video {
+	margin-block-end: 0;
+}
+main.content .book-video > figcaption {
+	display: flex;
+	align-items: baseline;
+	gap: 0.35em;
+	margin: 0;
+	padding: var(--book-panel-title-padding);
+	border: 0;
+	border-bottom: 1px solid var(--mono-rule);
+	background: var(--mono-code-header);
+	color: var(--mono-ink);
+	font-family: $font-family-monospace;
+	font-size: var(--book-panel-title-size);
+	font-weight: 600;
+	line-height: var(--book-panel-title-line-height);
+}
+main.content .book-video > figcaption::before {
+	content: "[◉°]" / "";
+	flex: none;
+	color: var(--book-accent);
+	font-weight: 400;
+}
+
+main.content figure {
+	margin-block: 1.65rem;
+}
+main.content figure:is(.quarto-float-tbl, :has(img)) {
+	padding: var(--book-panel-inset);
+	border: 1px solid var(--mono-frame);
+	background: var(--mono-code);
+}
+main.content figure p:has(img) {
+	max-inline-size: none;
+	margin-bottom: 0;
+}
+main.content figure img {
+	display: block;
+	margin-inline: auto;
+}
+main.content figcaption {
+	border-top: 1px solid var(--mono-rule);
+	margin-top: 0.85rem;
+	padding-top: 0.6rem;
+	color: var(--mono-muted);
+	font-size: var(--book-panel-title-size);
+	line-height: 1.5;
+	text-align: left;
+}
+// Captions sit above the content when fig-cap-location is top.
+// This also overrides Quarto's centered caption style for table floats so
+// figures, tables, and listings share one caption treatment.
+main.content .cell figure > figcaption:first-child,
+main.content .cell figure > figcaption.quarto-float-caption-top {
+	border-top: 0;
+	border-bottom: 1px solid var(--mono-rule);
+	margin: 0 0 0.85rem;
+	padding: 0 0 0.6rem;
+	color: var(--mono-muted);
+	font-size: var(--book-panel-title-size);
+	line-height: 1.5;
+	text-align: left;
+}
+main.content figure:is(.quarto-float-tbl, :has(img)) > figcaption:not([data-caption-in-fold]) {
+	margin: calc(-1 * var(--book-panel-inset)) calc(-1 * var(--book-panel-inset)) var(--book-panel-inset);
+	border: 0;
+	border-bottom: 1px solid var(--mono-rule);
+	padding: var(--book-panel-title-padding);
+	background: var(--mono-code-header);
+	color: var(--mono-ink);
+	font-size: var(--book-panel-title-size);
+	font-weight: 400;
+	line-height: var(--book-panel-title-line-height);
+	text-align: left;
+}
+main.content figcaption[data-caption-in-fold] {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+main.content .cell-output-display:has(table),
+main.content figure.quarto-float-tbl {
+	overflow-x: auto;
+}
+main.content .cell-output-display:has(table):not(:has(figure img), figure *) {
+	padding: 0.75rem var(--book-panel-inset);
+	border: 1px solid var(--mono-frame);
+	background: var(--mono-code);
+}
+main.content table:not(.cell *, figure *, table *) {
+	border: 1px solid var(--mono-frame);
+	background: var(--mono-code);
+}
+main.content table:not(.cell *, figure *, table *) > caption {
+	caption-side: top;
+	padding: var(--book-panel-title-padding);
+	border: 1px solid var(--mono-frame);
+	border-bottom: 0;
+	background: var(--mono-code-header);
+	color: var(--mono-ink);
+	font-size: var(--book-panel-title-size);
+	font-weight: 400;
+	line-height: var(--book-panel-title-line-height);
+	text-align: left;
+}
+main.content table {
+	--bs-table-bg: transparent;
+	--bs-table-striped-bg: transparent;
+	font-size: 0.92rem;
+}
+main.content :is(table, .table) > :is(thead, tbody, tfoot) > tr > :is(th, td) {
+	border: 0;
+	border-bottom: 1px solid var(--mono-frame);
+	background-color: transparent;
+	color: var(--mono-ink);
+	font-family: $book-prose-font;
+}
+main.content table > thead > tr > th {
+	font-weight: 700;
+}
+main.content code:not(pre *, .sourceCode) {
+	background: var(--mono-code);
+	color: $link-color;
+}
+
+main.content .math.display:has(mjx-math > *) {
+	display: block;
+	background: var(--mono-code);
+	padding: 0.45rem clamp(0.65rem, 2vw, 1.1rem);
+	margin: 1.5rem 0;
+	overflow-x: auto;
+}
+
+main.content .math.display mjx-assistive-mml {
+	max-block-size: 1px;
+	max-inline-size: 1px;
+}
+main.content div.sourceCode,
+main.content .code-copy-outer-scaffold > pre {
+	border: 1px solid var(--mono-frame);
+	background: var(--mono-code);
+}
+
+main.content div.sourceCode > pre,
+main.content .code-copy-outer-scaffold > pre {
+	padding: 1rem var(--book-panel-inset);
+	background: var(--mono-code);
+	font-size: 0.83rem;
+}
+
+// Quarto can interleave code and output several times in one cell.
+// Join each pair independently so every result sits under the code that ran.
+$table-float: ".cell.quarto-float";
+$paired-output: ":is(.cell-output-stdout, .cell-output-display:has(figure img, table), #{$table-float})";
+$following-output: "+ .cell-output-stdout, + .cell-output-display figure img, + .cell-output-display table, + #{$table-float}";
+
+// Folding wraps the code in <details>, so the details is the code frame.
+// Labeled code chunks (listings) nest the same <details> inside a Quarto float.
+main.content .cell details.code-fold {
+	border: 1px solid var(--mono-frame);
+	background: var(--mono-code);
+}
+main.content .cell details.code-fold > summary {
+	display: flex;
+	align-items: baseline;
+	justify-content: flex-start;
+	gap: 0.45rem;
+	padding: var(--book-panel-title-padding);
+	color: var(--mono-ink);
+	background: var(--mono-code-header);
+	font-size: var(--book-panel-title-size);
+	line-height: var(--book-panel-title-line-height);
+	cursor: pointer;
+	list-style: none;
+	user-select: none;
+}
+main.content .cell details.code-fold > summary::-webkit-details-marker {
+	display: none;
+}
+main.content .cell details.code-fold > summary::before {
+	content: "[+]" / "";
+	flex: none;
+	inline-size: 3ch;
+	color: $link-color;
+	line-height: 1;
+}
+main.content .cell details.code-fold[open] > summary {
+	border-bottom: 1px solid var(--mono-rule);
+}
+main.content .cell details.code-fold[open] > summary::before {
+	content: "[−]" / "";
+}
+main.content .cell details.code-fold > summary:focus-visible {
+	outline: 2px solid $link-color;
+	outline-offset: -2px;
+}
+
+main.content .cell > .listing {
+	margin: 0 0 1em;
+}
+main.content .cell > .listing figure {
+	margin: 0;
+}
+main.content details.code-fold > summary > span {
+	overflow-wrap: anywhere;
+}
+main.content .cell > .listing figure > figcaption:is(:first-child, .quarto-float-caption-top) {
+	margin: 0 0 0.4rem;
+	padding: var(--book-panel-title-padding);
+	border: 0;
+	line-height: var(--book-panel-title-line-height);
+}
+
+main.content details.code-fold div.sourceCode,
+main.content details.code-fold .code-copy-outer-scaffold > pre {
+	border: 0;
+	margin: 0;
+	background: var(--mono-code);
+	overflow-x: auto;
+}
+main.content details.code-fold div.sourceCode > pre {
+	padding-top: 0.85rem;
+	padding-bottom: 0.85rem;
+}
+
+// The sampling plot uses separate chunks so only the figure goes on a PDF landscape page.
+$sampling-code: "#simulate-the-sampling-distribution > .cell:has(> details.code-fold, > .code-copy-outer-scaffold, > .cell-code):has(+ .cell > .cell-output-display figure img)";
+$sampling-output: "#{$sampling-code} + .cell > .cell-output-display:has(figure img)";
+
+// A labeled chunk wraps the fold in .listing, so outputs are siblings of that
+// wrapper rather than direct siblings of <details>.
+$code-frame: ":is(.cell > details.code-fold, .cell > .listing:has(details.code-fold))";
+
+main.content #{$code-frame}:has(#{$following-output}) {
+	margin-bottom: 0;
+	border-bottom: 0;
+}
+main.content .cell > .listing:has(#{$following-output}) details.code-fold {
+	margin-bottom: 0;
+	border-bottom: 0;
+}
+
+main.content #{$code-frame} + #{$paired-output},
+main.content .cell > .cell-output-stdout + .cell-output-stdout,
+main.content #{$sampling-output} {
+	margin: 0 0 1em;
+	border: 1px solid var(--mono-frame);
+	border-top: 1px solid var(--mono-rule);
+	background: var(--mono-code);
+	color: var(--mono-ink);
+}
+
+main.content .cell > .cell-output-stdout:has(+ .cell-output-stdout) {
+	margin-bottom: 0;
+	border-bottom: 0;
+}
+
+// Cross-referenced tables wrap their output in a nested .cell float.
+main.content #{$code-frame} + #{$table-float} {
+	padding: 0;
+}
+main.content #{$code-frame} + #{$table-float} figure {
+	margin: 0;
+	border: 0;
+}
+
+main.content
+	#{$code-frame}
+	+ .cell-output-display:has(table):not(:has(figure img)) {
+	padding: 0.75rem var(--book-panel-inset);
+}
+
+main.content #{$code-frame} + .cell-output-display figure:has(img),
+main.content #{$sampling-output} figure:has(img) {
+	margin: 0;
+	border: 0;
+}
+
+main.content #{$code-frame} + .cell-output-stdout > pre,
+main.content .cell > .cell-output-stdout + .cell-output-stdout > pre {
+	margin: 0;
+	padding: 0.75rem var(--book-panel-inset) 1rem;
+	overflow-x: auto;
+	color: inherit;
+	font-size: 0.83rem;
+	line-height: 1.5;
+}
+
+main.content #{$sampling-code} > details.code-fold {
+	margin-bottom: 0;
+	border-bottom: 0;
+}
+main.content #{$sampling-code} > details.code-fold > summary {
+	border-bottom: 0;
+}
+
+.tippy-box[data-theme~="quarto"]:has(> .tippy-content > .book-xref-preview) {
+	border: 0;
+	background: transparent;
+}
+.tippy-content:has(> .book-xref-preview) {
+	padding: 0;
+}
+.book-xref-preview {
+	max-block-size: min(28rem, 70dvh);
+	overflow: auto;
+	color: var(--mono-ink);
+	font-family: $font-family-monospace;
+}
+main.content .book-xref-preview :is(figure, .quarto-figure, .math.display),
+main.content .book-xref-preview .cell > :is(.listing, .listing ~ .cell-output):last-child {
+	margin-block: 0;
+}
+
+div.callout {
+	border: 1px solid var(--mono-frame) !important;
+	border-radius: 0;
+	background: var(--mono-code);
+}
+div.callout:is(.callout-style-default, .callout-style-simple) > .callout-header {
+	align-items: center;
+	color: var(--mono-ink);
+	font-size: var(--book-panel-title-size);
+	line-height: var(--book-panel-title-line-height);
+	opacity: 1;
+}
+div.callout.callout-style-default > .callout-header {
+	padding: var(--book-panel-title-padding);
+	margin-bottom: 0;
+	border-bottom: 1px solid var(--mono-rule);
+	background: var(--mono-code-header) !important;
+}
+// Quarto renders minimal as simple with the icon disabled.
+div.callout.callout-style-simple.no-icon {
+	background: transparent;
+}
+
+.callout-note {
+	--callout-marker: "[i]";
+}
+.callout-caution {
+	--callout-marker: "[!]";
+}
+.callout.question {
+	--callout-marker: "[?]";
+}
+.callout-tip.question .callout-title-container > .screen-reader-only {
+	display: none;
+}
+
+$marked-callout: "div.callout:is(:is(.callout-note, .callout-caution, .question):not(.no-icon), .callout-none.question.callout-style-default)";
+
+#{$marked-callout} > .callout-header > .callout-icon-container {
+	padding: 0 0.35em 0 0;
+}
+#{$marked-callout} > :is(.callout-header, .callout-body)
+	> .callout-icon-container > .callout-icon {
+	display: none;
+}
+#{$marked-callout} > :is(.callout-header, .callout-body)
+	> .callout-icon-container::before {
+	content: var(--callout-marker) / "";
+	color: var(--book-accent);
+	font-family: $font-family-monospace;
+	font-weight: 400;
+}
+
+main.content blockquote {
+	border-left: 3px solid var(--book-accent);
+	color: inherit;
+}
+
+// Search: Quarto ships this UI in Bootstrap's default palette and scale.
+$search-root: ":is(#quarto-search-results, .aa-DetachedContainer)";
+
+#quarto-search .aa-Form,
+.aa-DetachedFormContainer .aa-Form {
+	border-color: var(--mono-rule);
+	background: var(--mono-code);
+	min-height: 2.25rem;
+	padding-inline: 0.6rem;
+}
+// The sidebar field already has a visible Search label.
+#quarto-search .aa-InputWrapperPrefix {
+	display: none;
+}
+
+// Autocomplete's stock focus ring is a 1px translucent purple box-shadow that
+// doubles up with the form border. Use the book's solid focus treatment instead.
+#quarto-search .aa-Form:focus-within,
+.aa-DetachedFormContainer .aa-Form:focus-within {
+	box-shadow: inset 0 0 0 2px $link-color;
+	outline: none;
+}
+#quarto-search .aa-Form .aa-InputWrapper .aa-Input,
+.aa-DetachedFormContainer .aa-Form .aa-InputWrapper .aa-Input {
+	font-size: 0.82rem;
+}
+#quarto-search .aa-Form .aa-InputWrapper .aa-Input::placeholder,
+.aa-DetachedFormContainer .aa-Form .aa-InputWrapper .aa-Input::placeholder {
+	color: var(--mono-muted);
+	opacity: 1;
+}
+.aa-DetachedContainer {
+	background: rgba(23, 32, 52, 0.42);
+}
+.aa-DetachedFormContainer {
+	background: var(--mono-code);
+	border-bottom: 1px solid var(--mono-rule);
+}
+.aa-DetachedCancelButton {
+	color: var(--mono-muted);
+	font-size: 0.7rem;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.aa-Panel {
+	background: var(--mono-paper);
+}
+#quarto-search-results .aa-Panel {
+	border: 1px solid var(--mono-frame);
+}
+#{$search-root} .aa-SourceHeader .search-result-header {
+	background: #eeeff7;
+	border-bottom: 1px solid var(--mono-rule);
+	color: var(--mono-muted);
+	font-size: 0.66rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	padding: 0.45rem 0.7rem;
+}
+#{$search-root} .search-result-title {
+	font-size: 0.86rem;
+	font-weight: 700;
+}
+#{$search-root} .search-result-text {
+	font-size: 0.74rem;
+	line-height: 1.5;
+}
+#{$search-root} .search-result-section {
+	color: var(--mono-muted);
+	font-size: 0.78rem;
+}
+#{$search-root} .search-result-more {
+	background: var(--mono-paper);
+	color: var(--mono-muted);
+	font-size: 0.7rem;
+}
+#{$search-root} .search-result-icon {
+	color: var(--mono-muted);
+}
+#{$search-root} .search-result-icon.bi-file-richtext {
+	display: none;
+}
+#{$search-root} .search-item {
+	border-bottom: 1px solid var(--mono-rule);
+}
+#{$search-root} .aa-Item .search-result-doc {
+	padding-block-start: 0.35rem;
+	border: 0;
+	background: transparent;
+}
+#{$search-root} li.aa-Item .search-item.search-result-doc .search-result-title-container {
+	margin: 0 0 0.2rem;
+	padding: 0.42rem 0.6rem;
+	border: 0;
+	background: transparent;
+	color: var(--mono-ink);
+}
+#{$search-root} .aa-Item .search-item.search-result-doc .search-result-text-container,
+#{$search-root} .aa-Item :is(.search-result-doc-section, .search-result-more) {
+	margin: 0;
+	padding: 0.45rem 0.9rem 0.45rem 1.3rem;
+}
+#{$search-root} .search-result-doc .search-result-text-container {
+	border-bottom: 1px solid var(--mono-rule);
+}
+#{$search-root} li.aa-Item[aria-selected="true"] .search-item,
+#{$search-root}
+	li.aa-Item[aria-selected="true"]
+	.search-item
+	.search-result-text-container,
+#{$search-root}
+	li.aa-Item[aria-selected="true"]
+	.search-item
+	.search-result-text,
+#{$search-root}
+	li.aa-Item[aria-selected="true"]
+	.search-item
+	.search-result-section,
+#{$search-root}
+	li.aa-Item[aria-selected="true"]
+	.search-item
+	.search-result-icon {
+	background: var(--mono-code);
+	color: var(--mono-ink);
+}
+#{$search-root} li.aa-Item[aria-selected="true"] .search-item:not(.search-result-doc),
+#{$search-root} li.aa-Item[aria-selected="true"] .search-result-doc .search-result-text-container {
+	box-shadow: inset 2px 0 0 var(--book-accent);
+}
+#{$search-root} li.aa-Item[aria-selected="true"] .search-result-doc {
+	background: transparent;
+}
+#{$search-root} .search-match {
+	background: var(--mono-highlight);
+	color: var(--mono-ink);
+}
+#{$search-root} li.aa-Item[aria-selected="true"] .search-item .search-match {
+	background: color-mix(in srgb, var(--book-accent) 18%, var(--mono-paper));
+	color: var(--mono-ink);
+}
+
+.quarto-secondary-nav .quarto-page-breadcrumbs {
+	display: none;
+}
+
+.quarto-title-breadcrumbs:not(:has(.breadcrumb-item:nth-child(2))) {
+	display: none !important;
+}
+
+.quarto-title-breadcrumbs .breadcrumb {
+	gap: 0.35rem;
+	margin-block: 0 0.55rem;
+	font-family: $font-family-monospace;
+	font-size: 0.76rem;
+}
+
+.quarto-title-breadcrumbs .breadcrumb-item {
+	padding: 0;
+	line-height: 1.4;
+}
+
+.quarto-title-breadcrumbs .breadcrumb-item:last-child {
+	display: none;
+}
+
+.quarto-title-breadcrumbs .breadcrumb-item + .breadcrumb-item::before {
+	content: none;
+}
+
+.quarto-title-breadcrumbs .breadcrumb-item > a {
+	display: inline-block;
+	padding: 0.12rem 0.34rem;
+	background: var(--book-nav-hover);
+	color: var(--book-accent);
+	text-decoration: none;
+	overflow-wrap: anywhere;
+}
+
+a:focus-visible,
+button:focus-visible {
+	outline: 3px solid $link-color;
+	outline-offset: 3px;
+}
+#quarto-sidebar :is(a, button):focus-visible {
+	outline-offset: -3px;
+}
+#quarto-sidebar .sidebar-link.active:focus-visible {
+	outline-color: $link-color;
+}
+
+.book-page-source {
+	display: flex;
+	justify-content: flex-end;
+	margin-block-start: 1.5rem;
+}
+
+.book-page-source > a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	padding: 0.3rem 0.45rem;
+	color: var(--mono-muted);
+	font-size: 0.78rem;
+	line-height: 1.4;
+	text-decoration: none;
+}
+
+.book-page-source > a:is(:hover, :focus-visible) {
+	background: var(--book-nav-hover);
+	color: var(--book-accent);
+}
+
+.book-page-source > a > .bi {
+	display: inline-flex;
+	font-size: 1.3rem;
+	line-height: 1;
+}
+
+#quarto-content:has(> main > .book-page-source) > .page-navigation {
+	margin-top: 0.65rem;
+}
+
+.page-navigation {
+	border-top: 1px solid var(--mono-rule);
+	margin-top: 2.5rem;
+	padding-block: 1rem 1.75rem;
+}
+
+.page-navigation .pagination-link {
+	padding: 0.5rem 0.7rem;
+	text-decoration: none;
+}
+.page-navigation .pagination-link:hover {
+	background: var(--mono-highlight);
+}
+
+@media (min-width: 992px) {
+	#quarto-sidebar {
+		position: fixed;
+		top: 2rem !important;
+		left: var(--book-inset);
+		width: var(--book-sidebar-width);
+		max-height: calc(100dvh - 4rem) !important;
+		margin-top: 0;
+		padding: 1rem;
+		border: 1px solid var(--mono-frame);
+		overflow-y: auto;
+		overscroll-behavior-y: contain;
+	}
+	// Quarto pads every direct child (top/right), which double-pads the
+	// sidebar inset and leaves the search narrower than the nav.
+	#quarto-sidebar > * {
+		padding-top: 0;
+		padding-right: 0;
+	}
+	#quarto-sidebar > .mt-2 {
+		margin-top: 0 !important;
+	}
+	#quarto-sidebar .sidebar-search {
+		padding: 0 0 0.6rem;
+	}
+	#quarto-sidebar .sidebar-menu-container {
+		padding-inline: 0;
+	}
+	#quarto-content > #quarto-document-content {
+		margin-top: 0;
+		padding-top: 2rem;
+	}
+	#quarto-content > #quarto-document-content,
+	#quarto-content > .page-navigation {
+		grid-column: screen-start / screen-end;
+		margin-left: calc(
+			var(--book-inset) + var(--book-sidebar-width) + var(--book-column-gap)
+		);
+		margin-right: var(--book-inset);
+		max-width: 920px;
+	}
+}
+
+@media (max-width: 991.98px) {
+	:root {
+		--book-mobile-header-height: 56px;
+	}
+	#quarto-header {
+		transform: none;
+	}
+	#quarto-header > .quarto-secondary-nav {
+		block-size: var(--book-mobile-header-height);
+		padding: 0 0.5rem;
+		border-bottom: 1px solid var(--mono-rule);
+	}
+	#quarto-sidebar {
+		background: var(--mono-code);
+		border-inline-end: 1px solid var(--mono-rule);
+		max-width: min(19rem, calc(100vw - 2rem));
+	}
+	// Headroom may still mark the sidebar unpinned while the header stays visible.
+	#quarto-sidebar.sidebar-unpinned {
+		top: var(--book-mobile-header-height) !important;
+		max-height: calc(100dvh - var(--book-mobile-header-height)) !important;
+	}
+	#quarto-sidebar .sidebar-item-container > .sidebar-link {
+		min-height: 44px;
+	}
+	#quarto-sidebar #TOC a {
+		padding-block: 0.4rem;
+		min-block-size: 36px;
+	}
+	#quarto-content > #quarto-document-content,
+	#quarto-content > .page-navigation {
+		grid-column: screen-start / screen-end;
+		margin-inline: 1rem;
+	}
+	.quarto-secondary-nav > .container-fluid {
+		block-size: 100%;
+		padding-inline: 0;
+		align-items: center;
+		gap: 0.25rem;
+	}
+	.quarto-secondary-nav button:is(.quarto-btn-toggle, .quarto-search-button) {
+		display: grid;
+		place-items: center;
+		flex: 0 0 44px;
+		inline-size: 44px;
+		block-size: 44px;
+		margin: 0;
+		padding: 0;
+	}
+	main.content #title-block-header > * {
+		padding-right: 0;
+	}
+	main.content #title-block-header .subtitle {
+		padding-top: 0;
+	}
+	main.content .math.display {
+		font-size: 0.92em;
+	}
+	body {
+		font-size: 0.95rem;
+	}
+}
+
+@media print {
+	#quarto-sidebar {
+		display: none !important;
+	}
+	body {
+		background: white;
+	}
+}

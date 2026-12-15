@@ -1,0 +1,45 @@
+<script>
+window.renderBookXrefPreview = function (id, note, href) {
+  if (!id || !/^(fig|tbl|lst|eq)-/.test(id)) return;
+
+  const preview = document.createElement("div");
+  preview.className = "book-xref-preview";
+
+  if (id.startsWith("lst-")) {
+    // Keep the cell structure used by the page theme, including adjacent output.
+    const cell = document.createElement("div");
+    cell.className = "cell";
+    const source = note.parentElement ? note : document.getElementById(id);
+    for (let output = source?.nextElementSibling;
+      output?.matches(".cell-output, .cell-output-display, .cell.quarto-float-tbl");
+      output = output.nextElementSibling) {
+      cell.append(output.cloneNode(true));
+    }
+    cell.prepend(note);
+    cell.querySelectorAll("details.code-fold").forEach(details => { details.open = true; });
+    preview.append(cell);
+  } else {
+    preview.append(note);
+  }
+
+  // Show captions that the source page uses as code fold labels.
+  preview.querySelectorAll("[data-caption-in-fold]").forEach(caption => {
+    caption.removeAttribute("data-caption-in-fold");
+  });
+  preview.querySelectorAll("script, .anchorjs-link, .code-copy-button, pre a[aria-hidden='true']")
+    .forEach(element => element.remove());
+  preview.querySelectorAll("[id], [aria-describedby], [aria-labelledby]").forEach(element => {
+    element.removeAttribute("id");
+    element.removeAttribute("aria-describedby");
+    element.removeAttribute("aria-labelledby");
+  });
+
+  // Assets in cross-chapter previews are relative to the page they came from.
+  const targetUrl = new URL(href, document.baseURI);
+  preview.querySelectorAll("img[src]").forEach(image => {
+    image.src = new URL(image.getAttribute("src"), targetUrl).href;
+  });
+  if (preview.querySelector(".math")) window.Quarto?.typesetMath(preview);
+  return preview.outerHTML;
+};
+</script>

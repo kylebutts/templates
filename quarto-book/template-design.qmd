@@ -1,0 +1,183 @@
+---
+title: "Template Design"
+subtitle: "Figures, tables, and listings with and without captions"
+execute:
+  warning: false
+  message: false
+---
+
+```{r}
+#| include: false
+if (knitr::is_html_output()) {
+  knitr::opts_chunk$set(
+    dev = "ragg_png",
+    dev.args = list(background = "transparent")
+  )
+}
+```
+
+## Typography and prose
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. This paragraph includes **bold
+text**, *italic text*, `inline code`, and [a link](https://quarto.org). Inline
+math such as $E[\bar X] = \mu$ sits alongside prose,[^theme-note] and heading
+levels should remain easy to scan.
+
+See @fig-demo for a figure, @tbl-demo-standalone for a table, @eq-demo-standard-error for an equation, and @lst-demo-mean for a code listing.
+
+### Block quotes and inline text
+
+This reminds me of a famous quote I once heard:
+
+> Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere
+> erat a ante venenatis dapibus posuere velit aliquet. Donec ullamcorper nulla
+> non metus auctor fringilla.
+>
+> — Lorem Ipsum
+
+Doesn't that just sound lovely on the ear?
+
+### Lists
+
+Lists can come numbered:
+
+1. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+2. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+   - Ut enim ad minim veniam, quis nostrud exercitation.
+   - Duis aute irure dolor in reprehenderit in voluptate.
+3. Excepteur sint occaecat cupidatat non proident.
+
+Or unnumbered:
+
+- Lorem ipsum dolor sit amet.
+- Consectetur adipiscing elit.
+  - Sed do eiusmod tempor incididunt.
+  - Ut labore et dolore magna aliqua.
+- Ut enim ad minim veniam.
+
+### Video
+
+{{< video https://www.youtube.com/embed/wo9vZccmqwc
+    title='What is the CERN?'
+>}}
+
+
+### Math and callouts
+
+$$
+\operatorname{Var}(\bar X) = \frac{\sigma^2}{n}
+$$
+
+$$
+\operatorname{SE}(\bar X) = \frac{\sigma}{\sqrt{n}}
+$$ {#eq-demo-standard-error}
+
+::: {.callout-note}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Callout text should be
+readable and visually distinct from the surrounding paragraphs.
+:::
+
+::: {.callout-caution}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua.
+:::
+
+::: {.callout-tip .question title="Question"}
+Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat?
+:::
+
+::: {.callout-note appearance="simple" title="Simple note"}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+:::
+
+::: {.callout-note appearance="minimal" title="Minimal note"}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+:::
+
+[^theme-note]: Lorem ipsum footnote text for checking footnote styling.
+
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Heading levels should remain easy to scan.
+
+
+## Figures
+
+```{r}
+library(ggplot2)
+library(kfbmisc)
+demo_plot <- function() {
+  ggplot(mtcars, aes(x = wt, y = mpg)) +
+    geom_point(color = kyle_color("blue"), size = 2.5) +
+    labs(x = "Weight (1000 lbs)", y = "Miles per gallon") +
+    theme_kyle(base_size = 14, transparent = TRUE)
+}
+```
+
+It works both with and without captions:
+
+```{r}
+#| label: fig-demo
+#| fig-cap: "Fuel economy versus weight"
+demo_plot()
+```
+
+```{r}
+demo_plot()
+```
+
+## Tables
+
+```{r}
+library(tinytable)
+demo_table <- function() {
+  mtcars |>
+    head(5) |>
+    subset(select = c(mpg, cyl, wt)) |>
+    tt()
+}
+```
+
+It works both with and without captions:
+
+```{r}
+#| label: tbl-demo
+#| tbl-cap: "First five cars in mtcars"
+demo_table()
+```
+
+
+```{r}
+demo_table()
+```
+
+## Code listings
+
+```{r}
+#| lst-label: lst-demo-mean
+#| lst-cap: "Compute the mean miles per gallon"
+mean(mtcars$mpg)
+```
+
+```{r}
+mean(mtcars$mpg)
+```
+
+## Figure and table without visible code
+
+```{r}
+#| label: fig-demo-standalone
+#| fig-cap: "Fuel economy versus weight"
+#| echo: false
+demo_plot()
+```
+
+
+
+| Model | Miles per gallon |
+|:------|-----------------:|
+| Mazda RX4 | 21.0 |
+| Datsun 710 | 22.8 |
+
+: Fuel economy for two cars in mtcars {#tbl-demo-standalone}
