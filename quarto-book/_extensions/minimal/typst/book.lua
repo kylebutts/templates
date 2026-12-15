@@ -90,7 +90,7 @@ return quarto.utils.combineFilters({
       end
       local simple = callout.appearance == "simple"
       return {
-        pandoc.RawBlock("typst", "#[\n#let callout = book-callout.with(" ..
+        pandoc.RawBlock("typst", "#[\n#set text(weight: \"bold\")\n#let callout = book-callout.with(" ..
           "marker: " .. (marker and string.format("%q", marker) or "none") ..
           ", simple: " .. tostring(simple) ..
           ", transparent: " .. tostring(simple and not callout.icon) .. ")"),

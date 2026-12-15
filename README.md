@@ -100,7 +100,7 @@ Then for each comment, wrap the referee's comment with a `refcomment` environmen
 
 Run `quarto render` from `quarto-book/` to build the website and its downloadable Typst PDF. Use `quarto render --to minimal-typst` for the PDF alone.
 
-The [Typst styles](quarto-book/_extensions/minimal/typst/typst-template.typ) follow the palette and typography in [theme.scss](quarto-book/theme.scss). The print layout takes its A5 page size and alternating page numbers from the [Books.jl Typst template](https://github.com/JuliaBooks/Books.jl/blob/main/defaults/template.typ).
+The [Typst styles](quarto-book/_extensions/minimal/typst/typst-template.typ) follow the palette and typography in [theme.scss](quarto-book/theme.scss). The PDF uses U.S. Letter and takes its alternating page numbers from the [Books.jl Typst template](https://github.com/JuliaBooks/Books.jl/blob/main/defaults/template.typ).
 
 The [video example](quarto-book/template-design.qmd) uses Quarto’s video player in HTML and a linked local preview in Typst. The preview is cropped from the [YouTube thumbnail](https://i.ytimg.com/vi/wo9vZccmqwc/sddefault.jpg).
 

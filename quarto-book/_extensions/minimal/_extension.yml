@@ -4,7 +4,7 @@ quarto-required: ">=1.11.0"
 contributes:
   formats:
     typst:
-      papersize: a5
+      papersize: us-letter
       margin:
         x: 16mm
         top: 13mm

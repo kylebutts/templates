@@ -20,10 +20,10 @@
 #let book-chapter-meta(body) = block(
   above: 0pt, below: 8pt, sticky: true, text(size: 12pt, fill: muted, body),
 )
-#let panel-title(body) = block(
-  width: 100%, above: 0pt, below: 0pt, inset: (x: 6pt, y: 4pt),
+#let panel-title(body, size: 11pt, padding: 4pt) = block(
+  width: 100%, above: 0pt, below: 0pt, inset: (x: 6pt, y: padding),
   fill: panel-header, stroke: (bottom: frame-stroke),
-  align(left, text(size: 9pt, body)),
+  align(left, text(size: size, body)),
 )
 
 #let part-supplement = [Part]
@@ -64,7 +64,8 @@
   ))
   framed-panel(
     fill: if transparent { none } else { panel },
-    breakable: false, header + block(width: 100%, inset: (x: 9pt, y: 6pt), body),
+    breakable: false,
+    header + block(width: 100%, inset: (x: 9pt, y: 6pt), text(size: 12pt, weight: "regular", body)),
   )
 }
 
@@ -89,7 +90,10 @@
 }
 #let book-video(title, body) = framed-panel(
   breakable: false,
-  panel-title(text(font: mono, weight: "semibold", [#text(fill: accent)[\[◉°\]] #title]))
+  panel-title(
+    text(font: mono, weight: "semibold", [#text(fill: accent)[\[◉°\]] #title]),
+    size: 9pt,
+  )
     + block(inset: (x: 9pt, y: 8pt), text(size: 9pt, body)),
 )
 
@@ -147,18 +151,18 @@
       pagebreak(weak: true)
       block(above: 0pt, below: 14pt, sticky: true, stack(spacing: 4pt, title-line, hairline))
     } else if it.level == 2 {
-      block(above: 22pt, below: 13pt, sticky: true, stack(spacing: 4pt, title-line, hairline))
+      block(above: 22pt, below: 17pt, sticky: true, stack(spacing: 4pt, title-line, hairline))
     } else {
-      block(above: 17pt, below: 10pt, sticky: true, title-line)
+      block(above: 22pt, below: 14pt, sticky: true, title-line)
     }
   }
 
   show raw: set text(font: mono)
-  show raw.where(block: false): it => box(fill: panel, inset: (x: 2pt), text(size: 0.86em, fill: accent, it))
+  show raw.where(block: false): it => box(fill: panel, inset: (x: 2pt), text(size: 0.9em, fill: accent, it))
   show raw.where(block: true): set block(
     fill: panel, stroke: frame-stroke, width: 100%, inset: (x: 8pt, y: 7pt), radius: 0pt,
   )
-  show raw.where(block: true): set text(size: 8pt)
+  show raw.where(block: true): set text(size: 10pt)
   show raw.where(block: true): it => {
     set block(breakable: false) if it.text.split("\n").len() <= 12
     it
@@ -169,17 +173,24 @@
 
   let table-rules = (top: none, right: none, bottom: frame-stroke, left: none)
   set table(fill: panel, stroke: table-rules, inset: (x: 6pt, y: 4pt))
-  show table: set text(size: 10pt)
+  show table: set text(size: 12pt)
   show table: set table(stroke: table-rules)
   show table.hline: set table.hline(stroke: frame-stroke)
   show table.header: set text(weight: "bold")
   set figure(placement: none, gap: 0pt)
-  show figure.caption: it => panel-title({
-    if it.numbering != none and it.supplement != none {
-      strong([#it.supplement #it.counter.display(it.numbering)#it.separator])
-    }
-    it.body
-  })
+  show figure.caption: it => {
+    let is-figure-or-table = it.kind in ("quarto-float-fig", "quarto-float-tbl", image, table)
+    panel-title(
+      size: if is-figure-or-table { 12pt } else { 11pt },
+      padding: if is-figure-or-table { 8pt } else { 4pt },
+      {
+        if it.numbering != none and it.supplement != none {
+          strong([#it.supplement #it.counter.display(it.numbering)#it.separator])
+        }
+        it.body
+      },
+    )
+  }
   let images = figure.where(kind: "quarto-float-fig")
   let tables = figure.where(kind: "quarto-float-tbl")
   let listings = figure.where(kind: "quarto-float-lst")
@@ -203,15 +214,15 @@
   if title != [] {
     page(numbering: none, footer: none, align(center, {
       set text(font: "Libertinus Serif", fill: black)
-      v(4em)
+      v(8%)
       block(below: 0pt, {
         set par(leading: 0.36em)
-        text(size: 30pt, title)
+        text(size: 36pt, title)
       })
       if subtitle != [] { block(above: 12pt, below: 0pt, text(size: 19pt, subtitle)) }
       if authors.len() > 0 or date != [] {
         block(above: 42pt, {
-          if authors.len() > 0 { block(text(size: 14pt, authors.join([, ]))) }
+          if authors.len() > 0 { block(text(size: 18pt, style: "italic", authors.join([, ]))) }
           if date != [] { block(text(size: 11pt, date)) }
         })
       }
@@ -228,6 +239,7 @@
   show outline.entry: set text(font: mono, size: 9pt)
   show outline.entry.where(level: 1): set text(weight: "semibold")
   if toc {
+    show outline.entry: set text(size: 11pt)
     show outline.entry: it => context {
       let loc = it.element.location()
       let depth = book-part-depth.at(loc)
@@ -236,7 +248,7 @@
       } else {
         it
       }
-      if depth == 0 { entry } else { pad(left: depth * 1.25em, entry) }
+      pad(left: depth * 1.25em, y: 2pt, entry)
     }
     outline(title: if toc-title == [] { auto } else { toc-title }, depth: toc-depth)
   }
@@ -244,6 +256,8 @@
   if lot != none { outline(title: lot, target: tables) }
   if toc or lof != none or lot != none { pagebreak(weak: true) }
 
+  set text(size: 13pt)
   set par(leading: 0.78em, spacing: 1.06em)
+  show selector(list).or(enum): it => it + v(4pt)
   doc
 }

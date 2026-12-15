@@ -8,7 +8,7 @@ execute:
 ```{r}
 #| include: false
 is_typst <- knitr::pandoc_to("typst")
-if (knitr::is_html_output() || is_typst) {
+if (knitr::is_html_output()) {
   knitr::opts_chunk$set(
     dev = "ragg_png",
     dev.args = list(background = "transparent")
@@ -16,7 +16,12 @@ if (knitr::is_html_output() || is_typst) {
 }
 if (is_typst) {
   options(tinytable_print_output = "markdown")
-  knitr::opts_chunk$set(fig.width = 6, fig.height = 3.1)
+  knitr::opts_chunk$set(
+    dev = "svg",
+    dev.args = list(bg = "transparent"),
+    fig.width = 6,
+    fig.height = 3.1
+  )
 }
 ```
 
@@ -27,6 +32,14 @@ incididunt ut labore et dolore magna aliqua. This paragraph includes **bold
 text**, *italic text*, `inline code`, and [a link](https://quarto.org). Inline
 math such as $E[\bar X] = \mu$ sits alongside prose,[^theme-note] and heading
 levels should remain easy to scan.
+
+A scatterplot can reveal a pattern that is hard to spot in a table. In the
+fuel economy example, lighter cars generally travel farther on a gallon of
+fuel, though cars of similar weight can still differ.
+
+The tables show individual measurements from the same dataset. A plot gives
+you the overall trend at a glance, while a table lets you compare specific
+values without estimating them from the axes.
 
 See @fig-demo for a figure, @tbl-demo-standalone for a table, @eq-demo-standard-error for an equation, and @lst-demo-mean for a code listing.
 
@@ -106,10 +119,6 @@ Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequa
 Lorem ipsum dolor sit amet, consectetur adipiscing elit.
 :::
 
-::: {.callout-note appearance="minimal" title="Minimal note"}
-Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-:::
-
 [^theme-note]: Lorem ipsum footnote text for checking footnote styling.
 
 
@@ -126,7 +135,7 @@ demo_plot <- function() {
   ggplot(mtcars, aes(x = wt, y = mpg)) +
     geom_point(color = kyle_color("blue"), size = 2.5) +
     labs(x = "Weight (1000 lbs)", y = "Miles per gallon") +
-    theme_kyle(base_size = 14, transparent = TRUE)
+    theme_kyle(base_size = if (is_typst) 16 else 14, transparent = TRUE)
 }
 ```
 
