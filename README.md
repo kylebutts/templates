@@ -115,16 +115,6 @@ Then for each comment, wrap the referee's comment with a `refcomment` environmen
 [<img src="thumbnails/quarto-book-pdf-1.png" style="width: 100.0%" />](thumbnails/quarto-book-pdf-1.png)
 <!-- quarto-book-pdf -->
 
-### Build
-
-Run `quarto render` from `quarto-book/` to build the website and its downloadable Typst PDF. Use `quarto render --to minimal-typst` for the PDF alone. The built files in `quarto-book/_book/` are checked in so the raw.githack preview links work; include the updated output when publishing template changes.
-
-Run `Rscript render.R` from the repository root to regenerate the PDF preview collages and update their README image links. The Quarto preview uses pages 4–6; HTML screenshots are preserved.
-
-The [Typst styles](quarto-book/_extensions/minimal/typst/typst-template.typ) follow the palette and typography in [theme.scss](quarto-book/theme.scss). The PDF uses U.S. Letter and takes its alternating page numbers from the [Books.jl Typst template](https://github.com/JuliaBooks/Books.jl/blob/main/defaults/template.typ).
-
-The [video example](quarto-book/template-design.qmd) uses Quarto’s video player in HTML and a linked local preview in Typst. The preview is cropped from the [YouTube thumbnail](https://i.ytimg.com/vi/wo9vZccmqwc/sddefault.jpg).
-
 ## .gitignore
 
 This is a recommended set of files to include in `.gitignore` to not commit ugly latex auxiliary files:
