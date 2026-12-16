@@ -79,6 +79,22 @@ quarto_images <- thumbify(
   template_name = "quarto-book-pdf"
 )
 
+# %%
+quarto_html_images <- "thumbnails/quarto-book-html.png"
+image_read(c(
+  "thumbnails/quarto-book-html-1.png",
+  "thumbnails/quarto-book-html-2.png"
+)) |>
+  image_montage(
+    geometry = "x2000+25+35",
+    tile = 2,
+    gravity = "north",
+    bg = "grey92",
+    shadow = FALSE
+  ) |>
+  image_convert(format = "png") |>
+  image_write(quarto_html_images)
+
 
 # %%
 #| label: 'Create README.md images'
@@ -129,6 +145,18 @@ insert_idx <- which(str_detect(readme, "<!--\\s+quarto-book-pdf\\s+-->"))
 readme <- c(
   readme[1:insert_idx[1]],
   quarto_md,
+  readme[insert_idx[2]:length(readme)]
+)
+
+quarto_html_md <- sprintf(
+  '[<img src="%s" style="width: 100.0%%" />](%s)',
+  quarto_html_images,
+  quarto_html_images
+)
+insert_idx <- which(str_detect(readme, "<!--\\s+quarto-book-html\\s+-->"))
+readme <- c(
+  readme[1:insert_idx[1]],
+  quarto_html_md,
   readme[insert_idx[2]:length(readme)]
 )
 
