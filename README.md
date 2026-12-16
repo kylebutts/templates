@@ -106,7 +106,7 @@ Then for each comment, wrap the referee's comment with a `refcomment` environmen
 
 <!-- quarto-book-html -->
 [<img src="thumbnails/quarto-book-html-1.png" alt="Quarto book website: typography and navigation" style="width: 100.0%" />](thumbnails/quarto-book-html-1.png)
-[<img src="thumbnails/quarto-book-html-2.png" alt="Quarto book website: figure and table" style="width: 100.0%" />](thumbnails/quarto-book-html-2.png)
+[<img src="thumbnails/quarto-book-html-2.png" alt="Quarto book website: source code and Figure 1.1" style="width: 100.0%" />](thumbnails/quarto-book-html-2.png)
 <!-- quarto-book-html -->
 
 ### PDF preview
