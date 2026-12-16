@@ -1,5 +1,6 @@
 /.quarto/
-/_book/
+# Keep the built website's assets for the raw.githack preview.
+!/_book/site_libs/
 **/*.quarto_ipynb
 
 /.luarc.json

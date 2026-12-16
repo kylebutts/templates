@@ -4,7 +4,9 @@ This is a repository of all my latex templates. I've done my best to document ev
 
 [Slides](https://raw.githack.com/kylebutts/latex-templates/main/latex-slides/slides.pdf) | 
 [Article](https://raw.githack.com/kylebutts/latex-templates/main/latex-article/article.pdf) | 
-[Referee Report](https://raw.githack.com/kylebutts/latex-templates/main/referee-response/responses.pdf)
+[Referee Report](https://raw.githack.com/kylebutts/latex-templates/main/referee-response/responses.pdf) |
+[Quarto Book (HTML)](https://raw.githack.com/kylebutts/templates/main/quarto-book/_book/index.html) |
+[Quarto Book (PDF)](https://raw.githack.com/kylebutts/templates/main/quarto-book/_book/Minimal-Template.pdf)
 
 
 ## Latex Slides 
@@ -98,7 +100,25 @@ Then for each comment, wrap the referee's comment with a `refcomment` environmen
 
 ## Quarto Book
 
-Run `quarto render` from `quarto-book/` to build the website and its downloadable Typst PDF. Use `quarto render --to minimal-typst` for the PDF alone.
+[View the website](https://raw.githack.com/kylebutts/templates/main/quarto-book/_book/index.html) | [View the PDF](https://raw.githack.com/kylebutts/templates/main/quarto-book/_book/Minimal-Template.pdf)
+
+### HTML preview
+
+<!-- quarto-book-html -->
+[<img src="thumbnails/quarto-book-html-1.png" alt="Quarto book website: typography and navigation" style="width: 100.0%" />](thumbnails/quarto-book-html-1.png)
+[<img src="thumbnails/quarto-book-html-2.png" alt="Quarto book website: figure and table" style="width: 100.0%" />](thumbnails/quarto-book-html-2.png)
+<!-- quarto-book-html -->
+
+### PDF preview
+
+<!-- quarto-book-pdf -->
+[<img src="thumbnails/quarto-book-pdf-1.png" alt="Quarto book PDF: typography and prose" style="width: 100.0%" />](thumbnails/quarto-book-pdf-1.png)
+[<img src="thumbnails/quarto-book-pdf-2.png" alt="Quarto book PDF: callout, code, and figure" style="width: 100.0%" />](thumbnails/quarto-book-pdf-2.png)
+<!-- quarto-book-pdf -->
+
+### Build
+
+Run `quarto render` from `quarto-book/` to build the website and its downloadable Typst PDF. Use `quarto render --to minimal-typst` for the PDF alone. The built files in `quarto-book/_book/` are checked in so the raw.githack preview links work; include the updated output when publishing template changes.
 
 The [Typst styles](quarto-book/_extensions/minimal/typst/typst-template.typ) follow the palette and typography in [theme.scss](quarto-book/theme.scss). The PDF uses U.S. Letter and takes its alternating page numbers from the [Books.jl Typst template](https://github.com/JuliaBooks/Books.jl/blob/main/defaults/template.typ).
 

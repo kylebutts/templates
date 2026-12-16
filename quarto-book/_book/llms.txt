@@ -1,0 +1,8 @@
+# Minimal Template
+
+## Pages
+
+- [Minimal Template](index.llms.md)
+- [[1]{.chapter-number}  [Template Preview]{.chapter-title}](template-design.llms.md)
+- [References](references.llms.md)
+- [Minimal Template](Minimal-Template.pdf)
