@@ -1,3 +1,4 @@
+# %%
 #' Credit to https://github.com/andrewheiss/hikmah-academic-quarto/tree/main
 
 # %%
@@ -5,13 +6,23 @@ library(tidyverse)
 library(magick)
 library(fs)
 
-file_delete(dir_ls("thumbnails/"))
+here::i_am("render.R")
+setwd(here::here())
 dir_create("thumbnails/")
 
 # %%
 # @param tile Number of images per row
-thumbify <- function(to_convert, which_pages = TRUE, tile = 3) {
-  template_name <- path_split(to_convert)[[1]][1]
+thumbify <- function(
+  to_convert,
+  which_pages = TRUE,
+  tile = 3,
+  template_name = path_split(to_convert)[[1]][1]
+) {
+  # Only replace this PDF's collages; preserve the website screenshots.
+  file_delete(dir_ls(
+    "thumbnails/",
+    glob = paste0("*/", template_name, "-*.png")
+  ))
 
   # Convert each rendered PDF to a collage and save as PNG
   pages <- image_read_pdf(to_convert)
@@ -24,7 +35,10 @@ thumbify <- function(to_convert, which_pages = TRUE, tile = 3) {
   images <- c()
   for (i in seq_along(pages_split)) {
     curr_pages <- pages_split[[i]]
-    thumbnail_name <- path("thumbnails/", sprintf("%s-%s.png", template_name, i))
+    thumbnail_name <- path(
+      "thumbnails/",
+      sprintf("%s-%s.png", template_name, i)
+    )
 
     pages[curr_pages] |>
       image_montage(
@@ -58,6 +72,12 @@ response_images <- thumbify(
   which_pages = c(1, 2),
   tile = 2
 )
+quarto_images <- thumbify(
+  "quarto-book/_book/Minimal-Template.pdf",
+  which_pages = c(4, 5, 6),
+  tile = 3,
+  template_name = "quarto-book-pdf"
+)
 
 
 # %%
@@ -66,7 +86,8 @@ readme <- xfun::read_utf8("README.md")
 
 article_md <- sprintf(
   '[<img src="%s" style="width: 100.0%%" />](%s)',
-  article_images, article_images
+  article_images,
+  article_images
 )
 insert_idx <- which(str_detect(readme, "<!--\\s+latex-article\\s+-->"))
 readme <- c(
@@ -77,7 +98,8 @@ readme <- c(
 
 slides_md <- sprintf(
   '[<img src="%s" style="width: 100.0%%" />](%s)',
-  slides_images, slides_images
+  slides_images,
+  slides_images
 )
 insert_idx <- which(str_detect(readme, "<!--\\s+latex-slides\\s+-->"))
 readme <- c(
@@ -88,12 +110,25 @@ readme <- c(
 
 response_md <- sprintf(
   '[<img src="%s" style="width: 100.0%%" />](%s)',
-  response_images, response_images
+  response_images,
+  response_images
 )
 insert_idx <- which(str_detect(readme, "<!--\\s+referee-response\\s+-->"))
 readme <- c(
   readme[1:insert_idx[1]],
   response_md,
+  readme[insert_idx[2]:length(readme)]
+)
+
+quarto_md <- sprintf(
+  '[<img src="%s" style="width: 100.0%%" />](%s)',
+  quarto_images,
+  quarto_images
+)
+insert_idx <- which(str_detect(readme, "<!--\\s+quarto-book-pdf\\s+-->"))
+readme <- c(
+  readme[1:insert_idx[1]],
+  quarto_md,
   readme[insert_idx[2]:length(readme)]
 )
 
