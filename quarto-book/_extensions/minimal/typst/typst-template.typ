@@ -10,6 +10,8 @@
 #let panel-header = color.mix((accent, 6%), (panel, 94%), space: rgb)
 #let prose = "Source Sans 3"
 #let mono = "JetBrains Mono"
+#let body-size = 13pt
+#let caption-size = 12pt
 
 #let hairline = line(length: 100%, stroke: 0.6pt + rule)
 // Keep filled captions and code blocks clear of the outer stroke.
@@ -54,18 +56,19 @@
   body: [], title: [], marker: none, simple: false, transparent: false,
   background_color: none, icon_color: none, icon: none, body_background_color: none,
 ) = {
+  set text(font: prose, size: caption-size)
   // Quarto's cross-reference rule replaces the text inside these two title blocks.
   let label = [#if marker != none [#text(font: mono, fill: accent, marker) ]#title]
   let header = block(below: 0pt, block(
     width: 100%, fill: if simple { none } else { panel-header },
     stroke: if simple { none } else { (bottom: frame-stroke) },
-    inset: if simple { (x: 9pt, top: 6pt) } else { (x: 6pt, y: 4pt) },
+    inset: (x: 6pt, y: 8pt),
     label,
   ))
   framed-panel(
     fill: if transparent { none } else { panel },
     breakable: false,
-    header + block(width: 100%, inset: (x: 9pt, y: 6pt), text(size: 12pt, weight: "regular", body)),
+    header + block(width: 100%, inset: (x: 6pt, y: 8pt), text(size: caption-size, weight: "regular", body)),
   )
 }
 
@@ -127,7 +130,7 @@
   show footnote.entry: set text(size: 8.5pt)
   show bibliography: set text(size: 10pt)
   show quote.where(block: true): it => block(
-    width: 100%, inset: (left: 11pt), stroke: (left: 2pt + accent), it.body,
+    width: 100%, inset: (left: 11pt, y: 0.4 * body-size), stroke: (left: 2pt + accent), it.body,
   )
   set bibliography(title: none)
 
@@ -168,7 +171,7 @@
     it
   }
   show math.equation.where(block: true): it => block(
-    width: 100%, fill: panel, inset: (x: 7pt, y: 5pt), align(center, it),
+    width: 100%, fill: panel, inset: (x: 7pt, y: 5pt + 0.2 * body-size), align(center, it),
   )
 
   let table-rules = (top: none, right: none, bottom: frame-stroke, left: none)
@@ -179,10 +182,9 @@
   show table.header: set text(weight: "bold")
   set figure(placement: none, gap: 0pt)
   show figure.caption: it => {
-    let is-figure-or-table = it.kind in ("quarto-float-fig", "quarto-float-tbl", image, table)
     panel-title(
-      size: if is-figure-or-table { 12pt } else { 11pt },
-      padding: if is-figure-or-table { 8pt } else { 4pt },
+      size: caption-size,
+      padding: 8pt,
       {
         if it.numbering != none and it.supplement != none {
           strong([#it.supplement #it.counter.display(it.numbering)#it.separator])
@@ -204,7 +206,9 @@
     book-panel(it)
   }
   show listings: it => {
-    show raw.where(block: true): set block(stroke: none)
+    show raw.where(block: true): set block(
+      stroke: none, above: 0pt, below: 0pt, inset: (x: 9pt, y: 8pt),
+    )
     context {
       if inside-cell.get() { book-cell-source(it) } else { framed-panel(it) }
     }
@@ -256,8 +260,8 @@
   if lot != none { outline(title: lot, target: tables) }
   if toc or lof != none or lot != none { pagebreak(weak: true) }
 
-  set text(size: 13pt)
-  set par(leading: 0.78em, spacing: 1.06em)
+  set text(size: body-size)
+  set par(leading: 0.78em, spacing: 1.4em)
   show selector(list).or(enum): it => it + v(4pt)
   doc
 }

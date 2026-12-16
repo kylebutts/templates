@@ -17,9 +17,7 @@ book:
     collapse-level: 2
   chapters:
     - index.qmd
-    - part: "Theme examples"
-      chapters:
-        - template-design.qmd
+    - template-design.qmd
     - part: "Back matter"
       chapters:
         - references.qmd

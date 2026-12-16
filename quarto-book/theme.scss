@@ -22,9 +22,13 @@ $code-block-bg: #f8fafc; // Tailwind slate-50
 	--mono-muted: #544f68;
 	--book-accent: #{$primary};
 	--mono-paper: #fff;
-	--book-nav-hover: #EEEFF7;
+	--book-nav-hover: #eeeff7;
 	--mono-code: #{$code-block-bg};
-	--mono-code-header: color-mix(in srgb, var(--book-accent) 6%, var(--mono-code));
+	--mono-code-header: color-mix(
+		in srgb,
+		var(--book-accent) 6%,
+		var(--mono-code)
+	);
 	--mono-rule: #d3dce7;
 	--mono-frame: #8ea0b5;
 	--mono-highlight: color-mix(
@@ -98,13 +102,17 @@ $code-block-bg: #f8fafc; // Tailwind slate-50
 	text-decoration: none;
 }
 
-#quarto-sidebar .sidebar-tools-main .quarto-navigation-tool:has(.book-sidebar-file) {
+#quarto-sidebar
+	.sidebar-tools-main
+	.quarto-navigation-tool:has(.book-sidebar-file) {
 	inline-size: auto;
 	font-size: 0.85rem;
 	font-weight: 700;
 }
 
-#quarto-sidebar .sidebar-tools-main .quarto-navigation-tool:is(:hover, :focus-visible) {
+#quarto-sidebar
+	.sidebar-tools-main
+	.quarto-navigation-tool:is(:hover, :focus-visible) {
 	color: var(--book-accent);
 	opacity: 1;
 }
@@ -157,17 +165,26 @@ $code-block-bg: #f8fafc; // Tailwind slate-50
 	text-align: start;
 }
 
-#quarto-sidebar .sidebar-item-section button.sidebar-item-toggle > .bi-chevron-right {
+#quarto-sidebar
+	.sidebar-item-section
+	button.sidebar-item-toggle
+	> .bi-chevron-right {
 	display: none;
 }
 
-#quarto-sidebar .sidebar-item-section > .sidebar-item-container > button::before {
+#quarto-sidebar
+	.sidebar-item-section
+	> .sidebar-item-container
+	> button::before {
 	content: "[+]" / "";
 	color: var(--mono-muted);
 	font-weight: 700;
 }
 
-#quarto-sidebar .sidebar-item-section > .sidebar-item-container > button[aria-expanded="true"]::before {
+#quarto-sidebar
+	.sidebar-item-section
+	> .sidebar-item-container
+	> button[aria-expanded="true"]::before {
 	content: "[-]" / "";
 }
 
@@ -179,7 +196,10 @@ $code-block-bg: #f8fafc; // Tailwind slate-50
 	#quarto-sidebar .sidebar-item-section > .sidebar-section.collapse {
 		display: block;
 	}
-	#quarto-sidebar .sidebar-item-section > .sidebar-item-container > button::before {
+	#quarto-sidebar
+		.sidebar-item-section
+		> .sidebar-item-container
+		> button::before {
 		content: none;
 	}
 }
@@ -315,7 +335,10 @@ main.content
 main.content {
 	min-width: 0;
 }
-main.content :is(p, ol, ul, blockquote, .csl-entry, .quarto-video, .book-video):not(:where(.cell *, figure *, table *)) {
+main.content
+	:is(p, ol, ul, blockquote, .csl-entry, .quarto-video, .book-video):not(
+		:where(.cell *, figure *, table *)
+	) {
 	font-family: $book-prose-font;
 	font-size: 1.06rem;
 	line-height: 1.6;
@@ -350,7 +373,8 @@ main.content a {
 	overflow-wrap: anywhere;
 }
 
-main.content :is(.book-video, .quarto-video[data-book-video]:not(.book-video *)) {
+main.content
+	:is(.book-video, .quarto-video[data-book-video]:not(.book-video *)) {
 	margin-block: 1.65rem 0.6rem;
 	border: 1px solid var(--mono-frame);
 	background: var(--mono-code);
@@ -419,8 +443,11 @@ main.content .cell figure > figcaption.quarto-float-caption-top {
 	line-height: 1.5;
 	text-align: left;
 }
-main.content figure:is(.quarto-float-tbl, :has(img)) > figcaption:not([data-caption-in-fold]) {
-	margin: calc(-1 * var(--book-panel-inset)) calc(-1 * var(--book-panel-inset)) var(--book-panel-inset);
+main.content
+	figure:is(.quarto-float-tbl, :has(img))
+	> figcaption:not([data-caption-in-fold]) {
+	margin: calc(-1 * var(--book-panel-inset)) calc(-1 * var(--book-panel-inset))
+		var(--book-panel-inset);
 	border: 0;
 	border-bottom: 1px solid var(--mono-rule);
 	padding: var(--book-panel-title-padding);
@@ -486,9 +513,13 @@ main.content code:not(pre *, .sourceCode) {
 main.content .math.display:has(mjx-math > *) {
 	display: block;
 	background: var(--mono-code);
-	padding: 0.45rem clamp(0.65rem, 2vw, 1.1rem);
-	margin: 1.5rem 0;
+	padding: 0.2rem clamp(0.65rem, 2vw, 1.1rem);
+	margin: 1.2rem 0;
 	overflow-x: auto;
+}
+
+main.content .math.display mjx-container[display="true"] {
+	margin-block: 0.35em;
 }
 
 main.content .math.display mjx-assistive-mml {
@@ -564,7 +595,11 @@ main.content .cell > .listing figure {
 main.content details.code-fold > summary > span {
 	overflow-wrap: anywhere;
 }
-main.content .cell > .listing figure > figcaption:is(:first-child, .quarto-float-caption-top) {
+main.content
+	.cell
+	> .listing
+	figure
+	> figcaption:is(:first-child, .quarto-float-caption-top) {
 	margin: 0 0 0.4rem;
 	padding: var(--book-panel-title-padding);
 	border: 0;
@@ -668,7 +703,10 @@ main.content #{$sampling-code} > details.code-fold > summary {
 	font-family: $font-family-monospace;
 }
 main.content .book-xref-preview :is(figure, .quarto-figure, .math.display),
-main.content .book-xref-preview .cell > :is(.listing, .listing ~ .cell-output):last-child {
+main.content
+	.book-xref-preview
+	.cell
+	> :is(.listing, .listing ~ .cell-output):last-child {
 	margin-block: 0;
 }
 
@@ -677,7 +715,13 @@ div.callout {
 	border-radius: 0;
 	background: var(--mono-code);
 }
-div.callout:is(.callout-style-default, .callout-style-simple) > .callout-header {
+// Match figure captions, including text covered by the general prose rule.
+main.content div.callout,
+main.content div.callout :is(.callout-title-container, .callout-body, p, ol, ul, blockquote) {
+	font-size: var(--book-panel-title-size);
+}
+div.callout:is(.callout-style-default, .callout-style-simple)
+	> .callout-header {
 	align-items: center;
 	color: var(--mono-ink);
 	font-size: var(--book-panel-title-size);
@@ -694,11 +738,17 @@ div.callout.callout-style-default > .callout-header {
 div.callout.callout-style-simple.no-icon {
 	background: transparent;
 }
+div.callout:not(.no-icon).callout-titled.callout-style-simple .callout-body {
+	padding-left: 0;
+}
 
-.callout-note {
+.callout-note,
+.callout-tip {
 	--callout-marker: "[i]";
 }
-.callout-caution {
+.callout-caution,
+.callout-important,
+.callout-warning {
 	--callout-marker: "[!]";
 }
 .callout.question {
@@ -708,16 +758,19 @@ div.callout.callout-style-simple.no-icon {
 	display: none;
 }
 
-$marked-callout: "div.callout:is(:is(.callout-note, .callout-caution, .question):not(.no-icon), .callout-none.question.callout-style-default)";
+$marked-callout: "div.callout:is(:is(.callout-note, .callout-tip, .callout-caution, .callout-important, .callout-warning, .question):not(.no-icon), .callout-none.question.callout-style-default)";
 
 #{$marked-callout} > .callout-header > .callout-icon-container {
 	padding: 0 0.35em 0 0;
 }
-#{$marked-callout} > :is(.callout-header, .callout-body)
-	> .callout-icon-container > .callout-icon {
+#{$marked-callout}
+	> :is(.callout-header, .callout-body)
+	> .callout-icon-container
+	> .callout-icon {
 	display: none;
 }
-#{$marked-callout} > :is(.callout-header, .callout-body)
+#{$marked-callout}
+	> :is(.callout-header, .callout-body)
 	> .callout-icon-container::before {
 	content: var(--callout-marker) / "";
 	color: var(--book-accent);
@@ -821,14 +874,20 @@ $search-root: ":is(#quarto-search-results, .aa-DetachedContainer)";
 	border: 0;
 	background: transparent;
 }
-#{$search-root} li.aa-Item .search-item.search-result-doc .search-result-title-container {
+#{$search-root}
+	li.aa-Item
+	.search-item.search-result-doc
+	.search-result-title-container {
 	margin: 0 0 0.2rem;
 	padding: 0.42rem 0.6rem;
 	border: 0;
 	background: transparent;
 	color: var(--mono-ink);
 }
-#{$search-root} .aa-Item .search-item.search-result-doc .search-result-text-container,
+#{$search-root}
+	.aa-Item
+	.search-item.search-result-doc
+	.search-result-text-container,
 #{$search-root} .aa-Item :is(.search-result-doc-section, .search-result-more) {
 	margin: 0;
 	padding: 0.45rem 0.9rem 0.45rem 1.3rem;
@@ -856,8 +915,13 @@ $search-root: ":is(#quarto-search-results, .aa-DetachedContainer)";
 	background: var(--mono-code);
 	color: var(--mono-ink);
 }
-#{$search-root} li.aa-Item[aria-selected="true"] .search-item:not(.search-result-doc),
-#{$search-root} li.aa-Item[aria-selected="true"] .search-result-doc .search-result-text-container {
+#{$search-root}
+	li.aa-Item[aria-selected="true"]
+	.search-item:not(.search-result-doc),
+#{$search-root}
+	li.aa-Item[aria-selected="true"]
+	.search-result-doc
+	.search-result-text-container {
 	box-shadow: inset 2px 0 0 var(--book-accent);
 }
 #{$search-root} li.aa-Item[aria-selected="true"] .search-result-doc {
@@ -924,7 +988,7 @@ button:focus-visible {
 .book-page-source {
 	display: flex;
 	justify-content: flex-end;
-	margin-block-start: 1.5rem;
+	margin-block-start: 8rem;
 }
 
 .book-page-source > a {

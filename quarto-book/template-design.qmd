@@ -33,17 +33,33 @@ text**, *italic text*, `inline code`, and [a link](https://quarto.org). Inline
 math such as $E[\bar X] = \mu$ sits alongside prose,[^theme-note] and heading
 levels should remain easy to scan.
 
-A scatterplot can reveal a pattern that is hard to spot in a table. In the
-fuel economy example, lighter cars generally travel farther on a gallon of
-fuel, though cars of similar weight can still differ.
+<!-- Source: Lewis Carroll, Alice’s Adventures in Wonderland — https://www.gutenberg.org/ebooks/11 -->
 
-The tables show individual measurements from the same dataset. A plot gives
-you the overall trend at a glance, while a table lets you compare specific
-values without estimating them from the axes.
+Alice was beginning to get very tired of sitting by her sister on the bank, and
+of having nothing to do: once or twice she had peeped into the book her sister
+was reading, but it had no pictures or conversations in it, ‘and what is the use
+of a book,’ thought Alice ‘without pictures or conversations?’
+
+<!-- Source: Beatrix Potter, The Tale of Peter Rabbit — https://www.gutenberg.org/ebooks/14838 -->
+
+Once upon a time there were four little Rabbits, and their names were—Flopsy,
+Mopsy, Cotton-tail, and Peter. They lived with their Mother in a sand-bank,
+underneath the root of a very big fir-tree.
+
+<!-- Source: L. Frank Baum, The Wonderful Wizard of Oz — https://www.gutenberg.org/ebooks/55 -->
+
+Dorothy lived in the midst of the great Kansas prairies, with Uncle Henry, who
+was a farmer, and Aunt Em, who was the farmer’s wife.
+
+Lists can come numbered:
+
+1. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+2. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+   - Ut enim ad minim veniam, quis nostrud exercitation.
+   - Duis aute irure dolor in reprehenderit in voluptate.
+3. Excepteur sint occaecat cupidatat non proident.
 
 See @fig-demo for a figure, @tbl-demo-standalone for a table, @eq-demo-standard-error for an equation, and @lst-demo-mean for a code listing.
-
-### Block quotes and inline text
 
 This reminds me of a famous quote I once heard:
 
@@ -55,17 +71,21 @@ This reminds me of a famous quote I once heard:
 
 Doesn't that just sound lovely on the ear?
 
-### Lists
+$$
+\operatorname{Var}(\bar X) = \frac{\sigma^2}{n}
+$$
 
-Lists can come numbered:
+<!-- Source: J. M. Barrie, Peter and Wendy — https://www.gutenberg.org/ebooks/16 -->
 
-1. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-2. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-   - Ut enim ad minim veniam, quis nostrud exercitation.
-   - Duis aute irure dolor in reprehenderit in voluptate.
-3. Excepteur sint occaecat cupidatat non proident.
+All children, except one, grow up. They soon know that they will grow up, and
+the way Wendy knew was this. One day when she was two years old she was playing
+in a garden, and she plucked another flower and ran with it to her mother. I
+suppose she must have looked rather delightful, for Mrs. Darling put her hand to
+her heart and cried, ‘Oh, why can’t you remain like this for ever!’ This was all
+that passed between them on the subject, but henceforth Wendy knew that she must
+grow up.
 
-Or unnumbered:
+But do not forget that lists can come unnumbered:
 
 - Lorem ipsum dolor sit amet.
 - Consectetur adipiscing elit.
@@ -73,6 +93,51 @@ Or unnumbered:
   - Ut labore et dolore magna aliqua.
 - Ut enim ad minim veniam.
 
+$$
+\operatorname{SE}(\bar X) = \frac{\sigma}{\sqrt{n}}
+$$ {#eq-demo-standard-error}
+
+<!-- Source: Frances Hodgson Burnett, The Secret Garden — https://www.gutenberg.org/ebooks/113 -->
+
+When Mary Lennox was sent to Misselthwaite Manor to live with her uncle
+everybody said she was the most disagreeable-looking child ever seen. It was
+true, too. She had a little thin face and a little thin body, thin light hair
+and a sour expression. Her hair was yellow, and her face was yellow because she
+had been born in India and had always been ill in one way or another.
+
+::: {.callout-note}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Callout text should be
+readable and visually distinct from the surrounding paragraphs.
+:::
+
+::: {.callout-caution}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua.
+:::
+
+::: {.callout-note .question title="Exercise"}
+Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat?
+:::
+
+::: {.callout-note appearance="simple" title="Simple note"}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+:::
+
+[^theme-note]: Lorem ipsum footnote text for checking footnote styling.
+
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+Heading levels should remain easy to scan.
+
+<!-- Source: Rudyard Kipling, “How the Whale Got His Throat,” Just So Stories — https://www.gutenberg.org/ebooks/2781 -->
+
+In the sea, once upon a time, O my Best Beloved, there was a Whale, and he ate
+fishes. He ate the starfish and the garfish, and the crab and the dab, and the
+plaice and the dace, and the skate and his mate, and the mackereel and the
+pickereel, and the really truly twirly-whirly eel.
+
+<!--
 ### Video
 
 ::: {.content-hidden when-format="typst"}
@@ -90,40 +155,7 @@ What is the CERN?
 <https://www.youtube.com/watch?v=wo9vZccmqwc>
 :::
 :::
-
-### Math and callouts
-
-$$
-\operatorname{Var}(\bar X) = \frac{\sigma^2}{n}
-$$
-
-$$
-\operatorname{SE}(\bar X) = \frac{\sigma}{\sqrt{n}}
-$$ {#eq-demo-standard-error}
-
-::: {.callout-note}
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Callout text should be
-readable and visually distinct from the surrounding paragraphs.
-:::
-
-::: {.callout-caution}
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
-incididunt ut labore et dolore magna aliqua.
-:::
-
-::: {.callout-tip .question title="Question"}
-Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat?
-:::
-
-::: {.callout-note appearance="simple" title="Simple note"}
-Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-:::
-
-[^theme-note]: Lorem ipsum footnote text for checking footnote styling.
-
-
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
-incididunt ut labore et dolore magna aliqua. Heading levels should remain easy to scan.
+-->
 
 
 ## Figures

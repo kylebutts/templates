@@ -118,10 +118,10 @@ return quarto.utils.combineFilters({
       if div.classes:includes("cell-output-display") and #div.content == 1 then
         local output = div.content[1]
         if output.t == "Table" and #output.caption.long == 0 then
-          return wrap_typst(div.content, "#book-panel[\n#show table: it => pad(x: 9pt, y: 8pt, it)")
+          return wrap_typst(div.content, "#book-panel[\n#show table: it => pad(x: 9pt, y: 8pt, align(center, it))")
         end
         if output.t == "Para" and #output.content == 1 and output.content[1].t == "Image" then
-          return wrap_typst(div.content, "#book-panel[\n#show image: it => pad(x: 9pt, y: 8pt, it)")
+          return wrap_typst(div.content, "#book-panel[\n#show image: it => pad(x: 9pt, y: 8pt, align(center, it))")
         end
       end
     end,
